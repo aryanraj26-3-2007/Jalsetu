@@ -1,0 +1,6 @@
+{
+  "name": "JalSetu",
+  "description": "Find verified 20-litre water-jar suppliers on a map, compare price and delivery charge, and request delivery in one tap.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,189 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer profile, loyalty points, and wallet balance.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "phoneVerified": { "type": "boolean" },
+        "defaultAddress": { "type": "string", "maxLength": 240 },
+        "role": { "type": "string", "enum": ["user"] },
+        "points": { "type": "number" },
+        "walletBalance": { "type": "number" },
+        "referralCode": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role", "points", "walletBalance", "referralCode", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Administrative user marker document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Verified local 20-litre water-jar supplier storefront listing.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "businessName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "area": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "serviceArea": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "address": { "type": "string", "minLength": 4, "maxLength": 220 },
+        "contact": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "price": { "type": "number" },
+        "deliveryCharge": { "type": "number" },
+        "jarSize": { "type": "string", "minLength": 2, "maxLength": 20 },
+        "stockCount": { "type": "number" },
+        "isOpen": { "type": "boolean" },
+        "openSince": { "type": "string", "maxLength": 20 },
+        "closesAt": { "type": "string", "maxLength": 20 },
+        "verified": { "type": "boolean" },
+        "wholesaler": { "type": "boolean" },
+        "offersDeals": { "type": "boolean" },
+        "tdsReading": { "type": "number" },
+        "fssaiNo": { "type": "string", "maxLength": 40 },
+        "inspectedOn": { "type": "string", "maxLength": 30 },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "ownerUid", "businessName", "area", "city", "serviceArea",
+        "address", "contact", "lat", "lng", "price", "deliveryCharge",
+        "jarSize", "stockCount", "isOpen", "verified", "wholesaler",
+        "offersDeals", "tdsReading", "rating", "reviewCount", "createdAt", "updatedAt"
+      ]
+    },
+    "SupplierReview": {
+      "title": "SupplierReview",
+      "description": "Customer rating and review for a verified supplier.",
+      "type": "object",
+      "properties": {
+        "supplierId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["supplierId", "authorUid", "authorName", "rating", "comment", "createdAt"]
+    },
+    "DeliveryOrder": {
+      "title": "DeliveryOrder",
+      "description": "One-time or bulk 20L water-jar delivery request.",
+      "type": "object",
+      "properties": {
+        "customerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "address": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "email": { "type": "string", "maxLength": 120 },
+        "supplierId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "supplierName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "supplierOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "qty": { "type": "number" },
+        "preferredDate": { "type": "string", "maxLength": 30 },
+        "preferredTime": { "type": "string", "maxLength": 20 },
+        "couponCode": { "type": "string", "maxLength": 30 },
+        "pointsUsed": { "type": "number" },
+        "walletUsed": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "platformFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "savedAmount": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["requested", "accepted", "out_for_delivery", "delivered", "cancelled", "rejected"]
+        },
+        "rated": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "customerUid", "customerName", "phone", "address", "supplierId",
+        "supplierName", "supplierOwnerUid", "qty", "pointsUsed", "walletUsed",
+        "discountAmount", "deliveryFee", "platformFee", "totalAmount", "savedAmount",
+        "status", "rated", "createdAt", "updatedAt"
+      ]
+    },
+    "SubscriptionPlan": {
+      "title": "SubscriptionPlan",
+      "description": "Recurring water-jar delivery subscription.",
+      "type": "object",
+      "properties": {
+        "customerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "address": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "supplierId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "supplierName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "supplierOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "planId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "planName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "period": { "type": "string", "enum": ["month", "year"] },
+        "jarsPerWeek": { "type": "number" },
+        "days": { "type": "array" },
+        "timeSlot": { "type": "string", "minLength": 2, "maxLength": 20 },
+        "instructions": { "type": "string", "maxLength": 300 },
+        "totalAmount": { "type": "number" },
+        "savedAmount": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["requested", "awaiting_payment", "active", "paused", "completed", "cancelled", "rejected"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "customerUid", "customerName", "phone", "address", "supplierId",
+        "supplierName", "supplierOwnerUid", "planId", "planName", "period",
+        "jarsPerWeek", "days", "timeSlot", "totalAmount", "savedAmount",
+        "status", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile, loyalty points, and wallet balance."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role assignment documents."
+    },
+    "/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Verified local 20L water-jar suppliers directory."
+    },
+    "/suppliers/{supplierId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/SupplierReview" },
+      "description": "Customer reviews for a specific supplier."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/DeliveryOrder" },
+      "description": "Customer delivery requests and order lifecycle."
+    },
+    "/subscriptions/{subId}": {
+      "schema": { "$ref": "#/entities/SubscriptionPlan" },
+      "description": "Recurring water-jar delivery subscriptions."
+    }
+  }
+}
