@@ -657,9 +657,11 @@ export function GoogleContactsBookPanel({
   };
 
   const handleCopyInvite = (contact: GoogleContactItem) => {
-    const invite = `Hi ${contact.givenName || contact.displayName}, try JalSetu for verified 20 L drinking water jars! Use referral code ${referralCode} to get ₹25 off your first order.`;
+    const shareOrigin = typeof window !== 'undefined' ? window.location.origin : '';
+    const shareUrl = `${shareOrigin}/?ref=${encodeURIComponent(referralCode)}`;
+    const invite = `Hi ${contact.givenName || contact.displayName}, try JalSetu for verified 20 L drinking water jars! Use referral code ${referralCode} to get ₹25 off your first order: ${shareUrl}`;
     navigator.clipboard?.writeText(invite);
-    onToast(`Copied referral invite for ${contact.displayName}`);
+    onToast(`Copied referral invite link for ${contact.displayName}`);
   };
 
   const visibleList = useMemo(() => {

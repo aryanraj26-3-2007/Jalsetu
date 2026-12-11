@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Copy, Printer, Save, ShieldCheck, Users } from 'lucide-react';
+import { Check, Copy, Link2, MessageCircle, Printer, Save, ShieldCheck, Users } from 'lucide-react';
 import { DAY_SHORT_NAMES, REFERRAL_EARN_CREDIT, REFERRAL_WELCOME_OFF, formatINR } from '../data/jalsetuData';
 import { connectGoogleContacts, getWorkspaceAccessToken } from '../firebase';
 import { fetchMyGoogleProfile } from '../services/contactsService';
@@ -49,6 +49,7 @@ export function AccountView({
   const [defaultAddress, setDefaultAddress] = useState(userProfile?.defaultAddress || '');
   const [saving, setSaving] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
   const [otpConfig, setOtpConfig] = useState<OtpConfigStatus>({ configured: false, provider: null });
   const [otpSent, setOtpSent] = useState(false);
   const [otpCode, setOtpCode] = useState('');
@@ -140,10 +141,20 @@ export function AccountView({
     }
   };
 
+  const shareOrigin = typeof window !== 'undefined' ? window.location.origin : '';
+  const shareUrl = `${shareOrigin}/?ref=${encodeURIComponent(userProfile.referralCode)}`;
+
   const handleCopyReferral = () => {
     navigator.clipboard?.writeText(userProfile.referralCode);
     setCopiedCode(true);
     setTimeout(() => setCopiedCode(false), 2000);
+  };
+
+  const handleCopyShareLink = () => {
+    navigator.clipboard?.writeText(shareUrl);
+    setCopiedLink(true);
+    onToast('Copied shareable friend link!');
+    setTimeout(() => setCopiedLink(false), 2000);
   };
 
   const handleImportGoogleProfile = async () => {
@@ -316,14 +327,17 @@ export function AccountView({
             </button>
           </form>
 
-          <div className="bg-[#f1f7fd] border border-[#cfe0f2] rounded-2xl p-6">
-            <h2 className="font-display text-lg font-bold text-[#0b3a86]">
-              Refer &amp; earn {formatINR(REFERRAL_EARN_CREDIT)}
-            </h2>
-            <p className="text-sm text-[#355a8a] mt-1">
-              Share your code with neighbors: they get {formatINR(REFERRAL_WELCOME_OFF)} off their first delivery and you earn {formatINR(REFERRAL_EARN_CREDIT)} in wallet credit.
-            </p>
-            <div className="mt-4 flex items-center gap-2">
+          <div className="bg-[#f1f7fd] border border-[#cfe0f2] rounded-2xl p-6 space-y-4">
+            <div>
+              <h2 className="font-display text-lg font-bold text-[#0b3a86]">
+                Refer &amp; earn {formatINR(REFERRAL_EARN_CREDIT)}
+              </h2>
+              <p className="text-sm text-[#355a8a] mt-1">
+                Share your code or invite link with friends: they get {formatINR(REFERRAL_WELCOME_OFF)} off their first delivery and you earn {formatINR(REFERRAL_EARN_CREDIT)} in wallet credit.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2">
               <code className="flex-1 px-4 py-2.5 rounded-xl bg-white border border-[#cfe0f2] font-mono font-bold text-[#0b3a86] tracking-wider">
                 {userProfile.referralCode}
               </code>
@@ -333,8 +347,40 @@ export function AccountView({
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#ea580c] text-white text-xs font-semibold hover:bg-[#c2410c] whitespace-nowrap"
               >
                 {copiedCode ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                {copiedCode ? 'Copied' : 'Copy'}
+                {copiedCode ? 'Copied' : 'Copy code'}
               </button>
+            </div>
+
+            <div className="pt-2 border-t border-[#d4e4f4] space-y-2">
+              <p className="text-xs font-semibold text-[#0b3a86]">Shareable friend URL</p>
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  readOnly
+                  aria-label="Shareable friend URL"
+                  value={shareUrl}
+                  className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-[#cfe0f2] font-mono text-xs text-[#355a8a] truncate"
+                />
+                <button
+                  type="button"
+                  onClick={handleCopyShareLink}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0b3a86] text-white text-xs font-semibold hover:bg-[#082d69] whitespace-nowrap shrink-0"
+                >
+                  {copiedLink ? <Check className="w-3.5 h-3.5" /> : <Link2 className="w-3.5 h-3.5" />}
+                  {copiedLink ? 'Copied' : 'Copy link'}
+                </button>
+                <a
+                  href={`https://wa.me/?text=${encodeURIComponent(
+                    `Order verified 20 L drinking water jars on JalSetu! Use my invite link (${shareUrl}) and code ${userProfile.referralCode} for ₹${REFERRAL_WELCOME_OFF} off.`,
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#15803d] text-white text-xs font-semibold hover:bg-[#166534] whitespace-nowrap shrink-0"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  WhatsApp
+                </a>
+              </div>
             </div>
           </div>
         </div>

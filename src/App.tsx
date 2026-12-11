@@ -161,7 +161,12 @@ export default function App() {
   useEffect(() => {
     testFirestoreConnection();
     refreshSuppliers();
-  }, [refreshSuppliers]);
+    const params = new URLSearchParams(window.location.search);
+    const refCode = params.get('ref')?.trim();
+    if (refCode) {
+      showToast(`Welcome! Invited with referral code ${refCode.toUpperCase()} — ₹25 off your first order.`);
+    }
+  }, [refreshSuppliers, showToast]);
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
